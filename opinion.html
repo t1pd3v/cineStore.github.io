@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Opiniones - CineStore 🎬</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">🎞️ CineStore</div>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="opinion.html" class="active">Opinión</a>
+    </nav>
+  </header>
+
+  <main class="formulario-opinion">
+    <h2>🗣️ Tu opinión cuenta</h2>
+    <p>Contanos qué te parece CineStore o qué película te gustaría ver en el catálogo.</p>
+
+    <form id="formOpinion">
+      <label for="nombre">Tu nombre:</label>
+      <input type="text" id="nombre" placeholder="Ej: Valen Villar" required>
+
+      <label for="email">Correo electrónico:</label>
+      <input type="email" id="email" placeholder="ejemplo@mail.com" required>
+
+      <label for="mensaje">Tu opinión o sugerencia:</label>
+      <textarea id="mensaje" rows="5" placeholder="Escribí tu comentario aquí..." required></textarea>
+
+      <button type="submit">Enviar opinión</button>
+    </form>
+
+    <p id="confirmacion" class="oculto">✅ ¡Gracias por tu opinión!</p>
+  </main>
+
+  <footer>
+    © 2025 CineStore - Gracias por participar.
+  </footer>
+
+  <script>
+    const form = document.getElementById("formOpinion");
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      document.getElementById("confirmacion").classList.remove("oculto");
+      form.reset();
+    });
+  </script>
+</body>
+</html>
